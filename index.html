@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Islamic & Regional History</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 700px; margin: 0 auto; padding: 16px; background: #fafafa; color: #222; }
+  h1 { font-size: 24px; }
+  input { width: 100%; padding: 12px; font-size: 18px; box-sizing: border-box; border: 1px solid #999; border-radius: 6px; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin: 10px 0; }
+  .name { font-size: 18px; font-weight: bold; }
+  .label { color: #1a6; margin-top: 4px; }
+  .event { margin-left: 12px; }
+  .warn { color: #8a5a00; font-size: 14px; }
+  .notice { background: #fff6e0; padding: 10px; border-radius: 6px; }
+  .muted { color: #666; font-size: 14px; }
+</style>
+</head>
+<body>
+<h1>Islamic & Regional History</h1>
+<input id="year" type="number" placeholder="Type a year, e.g. 1650" min="1" max="2100">
+<div id="info" class="muted"></div>
+<div id="results"></div>
+
+<script>
+let people = [];
+
+fetch("data.json")
+  .then(r => r.json())
+  .then(data => { people = data; show(); });
+
+document.getElementById("year").addEventListener("input", show);
+
+function gap(p, y) {
+  if (p.born == null && p.died == null) return null;
+  if (p.born != null && y < p.born) return p.born - y;
+  if (p.died != null && y > p.died) return y - p.died;
+  return 0;
+}
+
+function label(r, y) {
+  if (r.evs.length > 0) return "Event in " + y;
+  if (r.g === 0) return "Alive in " + y + ", living their life. No recorded events yet.";
+  if (r.g === null) return "Dates unknown";
+  if (r.p.born != null && y < r.p.born) return "Born " + r.g + " years later";
+  return "Died " + r.g + " years earlier";
+}
+
+function show() {
+  const y = parseInt(document.getElementById("year").value, 10);
+  const info = document.getElementById("info");
+  const out = document.getElementById("results");
+  out.innerHTML = "";
+
+  if (isNaN(y) || y < 1 || y > 2100) {
+    info.textContent = "Type a year between 1 and 2100.";
+    return;
+  }
+
+  const rows = people.map(p => ({
+    p: p,
+    g: gap(p, y),
+    evs: (p.events || []).filter(e => e.year === y)
+  }));
+
+  const pri = r => (r.g === 0 || r.evs.length > 0 ? 0 : 1);
+  rows.sort((a, b) =>
+    pri(a) - pri(b) ||
+    (a.g ?? 1e9) - (b.g ?? 1e9) ||
+    (a.p.born ?? 0) - (b.p.born ?? 0)
+  );
+
+  const alive = rows.filter(r => r.g === 0).length;
+  info.textContent = rows.length + " people in the database. " + alive + " alive in " + y + ".";
+
+  if (rows.length > 0 && alive === 0) {
+    out.innerHTML += '<div class="notice">No one in the database was alive in ' + y + '. These are the closest people in time.</div>';
+  }
+
+  for (const r of rows) {
+    const p = r.p;
+    const life = (p.confidence === "low" ? "c. " : "") + (p.born ?? "?") + " – " + (p.died ?? "?");
+    let html = '<div class="card">';
+    html += '<div class="name">' + p.name + '</div>';
+    html += '<div>' + life + ' · ' + (p.category || "") + '</div>';
+    html += '<div class="label">' + label(r, y) + '</div>';
+    for (const e of r.evs) {
+      html += '<div class="event">• ' + e.event + (e.place ? ' (' + e.place + ')' : '') + '</div>';
+    }
+    if (p.summary) html += '<div class="muted">' + p.summary + '</div>';
+    if (p.confidence === "low") html += '<div class="warn">⚠ Approximate dates, sources are limited</div>';
+    if (p.sources && p.sources.length) html += '<div class="muted">Sources: ' + p.sources.join("; ") + '</div>';
+    html += '</div>';
+    out.innerHTML += html;
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "khushal",
+    "name": "Khushal Khan Khattak",
+    "category": "poet",
+    "born": 1613,
+    "died": 1689,
+    "birth_place": "Akora Khattak",
+    "summary": "Pashto poet, warrior and chief of the Khattak tribe.",
+    "sources": ["Verify: encyclopaedia entry"],
+    "confidence": "medium",
+    "events": [
+      { "year": 1667, "event": "Led Pashtun resistance against Mughal rule", "place": null, "source": "Verify" }
+    ]
+  },
+  {
+    "id": "darweza",
+    "name": "Akhund Darweza",
+    "category": "scholar",
+    "born": 1533,
+    "died": 1638,
+    "birth_place": "Swat (verify)",
+    "summary": "Religious scholar and reformer in the Pashtun region.",
+    "sources": ["Verify: academic article"],
+    "confidence": "low",
+    "events": []
+  },
+  {
+    "id": "aurangzeb",
+    "name": "Aurangzeb Alamgir",
+    "category": "ruler",
+    "born": 1618,
+    "died": 1707,
+    "birth_place": "Dahod",
+    "summary": "Sixth Mughal emperor, ruled from 1658 to 1707.",
+    "sources": ["Verify: Britannica entry"],
+    "confidence": "high",
+    "events": [
+      { "year": 1658, "event": "Crowned Mughal emperor after the succession war", "place": "Delhi", "source": "Verify" }
+    ]
+  }
+]
