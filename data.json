@@ -2,41 +2,112 @@
   {
     "id": "khushal",
     "name": "Khushal Khan Khattak",
+    "alias": "Khushal Baba",
     "category": "poet",
     "born": 1613,
     "died": 1689,
     "birth_place": "Akora Khattak",
-    "summary": "Pashto poet, warrior and chief of the Khattak tribe.",
-    "sources": ["Verify: encyclopaedia entry"],
+    "birth_lat": 33.82,
+    "birth_lng": 72.07,
+    "death_place": "",
+    "death_lat": null,
+    "death_lng": null,
+    "summary": "Pashto poet, warrior and chief of the Khattak tribe. Known for his poetry and for leading resistance against Mughal rule in the region.",
+    "sources": ["Verify: encyclopaedia entry on Khushal Khan Khattak"],
     "confidence": "medium",
     "events": [
-      { "year": 1667, "event": "Led Pashtun resistance against Mughal rule", "place": null, "source": "Verify" }
+      {
+        "year": 1667,
+        "event": "Led Pashtun resistance against Mughal rule",
+        "type": "event",
+        "place": "Khattak lands (verify)",
+        "lat": 33.82,
+        "lng": 72.07,
+        "source": "Verify"
+      }
     ]
   },
   {
     "id": "darweza",
     "name": "Akhund Darweza",
+    "alias": "Abdul Ghafur",
     "category": "scholar",
     "born": 1533,
     "died": 1638,
     "birth_place": "Swat (verify)",
-    "summary": "Religious scholar and reformer in the Pashtun region.",
-    "sources": ["Verify: academic article"],
+    "birth_lat": 35.22,
+    "birth_lng": 72.43,
+    "death_place": "",
+    "death_lat": null,
+    "death_lng": null,
+    "summary": "Religious scholar and reformer in the Pashtun region, known for his writings and his movement against certain local practices.",
+    "sources": ["Verify: academic article on Akhund Darweza"],
     "confidence": "low",
     "events": []
   },
   {
     "id": "aurangzeb",
     "name": "Aurangzeb Alamgir",
+    "alias": "Abul Muzaffar Muhiuddin Muhammad",
     "category": "ruler",
     "born": 1618,
     "died": 1707,
     "birth_place": "Dahod",
-    "summary": "Sixth Mughal emperor, ruled from 1658 to 1707.",
-    "sources": ["Verify: Britannica entry"],
+    "birth_lat": 22.84,
+    "birth_lng": 74.26,
+    "death_place": "Ahmednagar",
+    "death_lat": 19.09,
+    "death_lng": 74.74,
+    "summary": "Sixth Mughal emperor, who ruled from 1658 until his death in 1707.",
+    "sources": ["Verify: Britannica entry on Aurangzeb"],
     "confidence": "high",
     "events": [
-      { "year": 1658, "event": "Crowned Mughal emperor after the succession war", "place": "Delhi", "source": "Verify" }
+      {
+        "year": 1658,
+        "event": "Crowned Mughal emperor after the succession war",
+        "type": "event",
+        "place": "Delhi",
+        "lat": 28.61,
+        "lng": 77.21,
+        "source": "Verify"
+      },
+      {
+        "year": 1658,
+        "event": "Victory at the Battle of Samugarh",
+        "type": "battle",
+        "place": "Samugarh, near Agra",
+        "lat": 27.2,
+        "lng": 78.0,
+        "source": "Verify"
+      }
+    ]
+  },
+  {
+    "id": "salahuddin",
+    "name": "Salahuddin Ayyubi",
+    "alias": "Saladin",
+    "category": "warrior",
+    "born": 1138,
+    "died": 1193,
+    "birth_place": "Tikrit (verify)",
+    "birth_lat": 34.6,
+    "birth_lng": 43.68,
+    "death_place": "Damascus",
+    "death_lat": 33.51,
+    "death_lng": 36.29,
+    "summary": "Founder of the Ayyubid dynasty, known for his campaigns against the Crusader states in the Levant.",
+    "sources": ["Verify: Britannica entry on Saladin"],
+    "confidence": "high",
+    "events": [
+      {
+        "year": 1187,
+        "event": "Victory at the Battle of Hattin",
+        "type": "battle",
+        "place": "Hattin, near Tiberias",
+        "lat": 32.81,
+        "lng": 35.54,
+        "source": "Verify"
+      }
     ]
   }
 ]

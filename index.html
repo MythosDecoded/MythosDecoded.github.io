@@ -4,26 +4,164 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Islamic & Regional History</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-  body { font-family: Arial, sans-serif; max-width: 700px; margin: 0 auto; padding: 16px; background: #fafafa; color: #222; }
-  h1 { font-size: 24px; }
-  input { width: 100%; padding: 12px; font-size: 18px; box-sizing: border-box; border: 1px solid #999; border-radius: 6px; }
-  .card { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 12px; margin: 10px 0; }
-  .name { font-size: 18px; font-weight: bold; }
-  .label { color: #1a6; margin-top: 4px; }
-  .event { margin-left: 12px; }
-  .warn { color: #8a5a00; font-size: 14px; }
-  .notice { background: #fff6e0; padding: 10px; border-radius: 6px; }
-  .muted { color: #666; font-size: 14px; }
+  :root {
+    --parchment: #f6efe0;
+    --paper: #fffaf0;
+    --ink: #2b2118;
+    --muted: #6b5d4a;
+    --gold: #b8912f;
+    --green: #1f4d3a;
+    --border: #d9c9a3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "EB Garamond", Georgia, serif;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: radial-gradient(circle at top, #fbf6e9, var(--parchment));
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
+  header {
+    text-align: center;
+    border-bottom: 2px double var(--gold);
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+  }
+  .ornament { color: var(--gold); font-size: 18px; letter-spacing: 6px; }
+  h1 {
+    font-family: "Cinzel", Georgia, serif;
+    color: var(--green);
+    font-size: 30px;
+    letter-spacing: 1px;
+    margin: 8px 0 4px;
+  }
+  .subtitle { color: var(--muted); font-style: italic; }
+  .search {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.06);
+  }
+  .search label {
+    font-family: "Cinzel", serif;
+    color: var(--green);
+    display: block;
+    margin-bottom: 6px;
+  }
+  input#year {
+    width: 100%;
+    padding: 12px;
+    font-size: 20px;
+    font-family: inherit;
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    background: #fff;
+  }
+  #info { color: var(--muted); margin-top: 8px; font-size: 16px; }
+  #map {
+    height: 380px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin: 18px 0;
+  }
+  .notice {
+    background: #fbf0d4;
+    border: 1px solid var(--gold);
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin: 10px 0;
+  }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--green);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin: 14px 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,.05);
+  }
+  .card.low { border-left-color: var(--gold); }
+  .name {
+    font-family: "Cinzel", serif;
+    font-size: 21px;
+    color: var(--green);
+  }
+  .life { color: var(--muted); font-size: 16px; }
+  .label { color: var(--gold); font-style: italic; margin-top: 4px; }
+  .summary { margin: 10px 0; }
+  .section-title {
+    font-family: "Cinzel", serif;
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 12px;
+  }
+  .event { margin: 4px 0 4px 10px; }
+  .place-btn {
+    background: none;
+    border: 1px solid var(--gold);
+    color: var(--green);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 4px 6px 4px 0;
+  }
+  .place-btn:hover { background: var(--gold); color: #fff; }
+  .warn { color: #8a5a00; font-size: 15px; margin-top: 6px; }
+  .sources { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 30px;
+    border-top: 2px double var(--gold);
+    padding-top: 12px;
+  }
 </style>
 </head>
 <body>
-<h1>Islamic & Regional History</h1>
-<input id="year" type="number" placeholder="Type a year, e.g. 1650" min="1" max="2100">
-<div id="info" class="muted"></div>
-<div id="results"></div>
+<div class="wrap">
 
+  <header>
+    <div class="ornament">❖ ❖ ❖</div>
+    <h1>Islamic &amp; Regional History</h1>
+    <div class="subtitle">Scholars, rulers and warriors through the centuries</div>
+  </header>
+
+  <div class="search">
+    <label for="year">Enter a year</label>
+    <input id="year" type="number" placeholder="e.g. 1658" min="1" max="2100">
+    <div id="info"></div>
+  </div>
+
+  <div id="map"></div>
+  <div id="results"></div>
+
+  <footer>
+    Dates marked "c." are approximate. Please check the sources listed on each entry.
+  </footer>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
+const map = L.map("map").setView([30, 69], 4);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 18,
+  attribution: "&copy; OpenStreetMap contributors"
+}).addTo(map);
+
+const markerGroup = L.layerGroup().addTo(map);
+let markers = {};
 let people = [];
 
 fetch("data.json")
@@ -41,20 +179,58 @@ function gap(p, y) {
 
 function label(r, y) {
   if (r.evs.length > 0) return "Event in " + y;
-  if (r.g === 0) return "Alive in " + y + ", living their life. No recorded events yet.";
+  if (r.g === 0) return "Alive in " + y + ", living their life";
   if (r.g === null) return "Dates unknown";
   if (r.p.born != null && y < r.p.born) return "Born " + r.g + " years later";
   return "Died " + r.g + " years earlier";
+}
+
+// Every mapped place in a person's history
+function placesOf(p) {
+  const list = [];
+  if (p.birth_lat != null && p.birth_lng != null) {
+    list.push({
+      id: p.id + "-birth",
+      name: "Birthplace: " + (p.birth_place || "unknown"),
+      lat: p.birth_lat,
+      lng: p.birth_lng,
+      note: "Born " + (p.born ?? "?")
+    });
+  }
+  if (p.death_lat != null && p.death_lng != null) {
+    list.push({
+      id: p.id + "-death",
+      name: "Death: " + (p.death_place || "unknown"),
+      lat: p.death_lat,
+      lng: p.death_lng,
+      note: "Died " + (p.died ?? "?")
+    });
+  }
+  (p.events || []).forEach((e, i) => {
+    if (e.lat != null && e.lng != null) {
+      list.push({
+        id: p.id + "-ev" + i,
+        name: (e.type === "battle" ? "Battle: " : "") + (e.place || e.event),
+        lat: e.lat,
+        lng: e.lng,
+        note: e.year + " – " + e.event
+      });
+    }
+  });
+  return list;
 }
 
 function show() {
   const y = parseInt(document.getElementById("year").value, 10);
   const info = document.getElementById("info");
   const out = document.getElementById("results");
-  out.innerHTML = "";
+
+  markerGroup.clearLayers();
+  markers = {};
 
   if (isNaN(y) || y < 1 || y > 2100) {
     info.textContent = "Type a year between 1 and 2100.";
+    out.innerHTML = "";
     return;
   }
 
@@ -74,26 +250,80 @@ function show() {
   const alive = rows.filter(r => r.g === 0).length;
   info.textContent = rows.length + " people in the database. " + alive + " alive in " + y + ".";
 
+  let noticeHtml = "";
   if (rows.length > 0 && alive === 0) {
-    out.innerHTML += '<div class="notice">No one in the database was alive in ' + y + '. These are the closest people in time.</div>';
+    noticeHtml = '<div class="notice">No one in the database was alive in ' + y + '. These are the closest people in time.</div>';
   }
+
+  const bounds = [];
+  let cardsHtml = "";
 
   for (const r of rows) {
     const p = r.p;
+    const places = placesOf(p);
+    let buttons = "";
+
+    for (const pl of places) {
+      const m = L.marker([pl.lat, pl.lng]).bindPopup(
+        "<b>" + p.name + "</b><br>" + pl.name + "<br>" + pl.note
+      );
+      markerGroup.addLayer(m);
+      markers[pl.id] = m;
+      bounds.push([pl.lat, pl.lng]);
+      buttons += '<button class="place-btn" onclick="goToPlace(\'' + pl.id + '\')">📍 ' + pl.name + '</button>';
+    }
+
     const life = (p.confidence === "low" ? "c. " : "") + (p.born ?? "?") + " – " + (p.died ?? "?");
-    let html = '<div class="card">';
+
+    let html = '<div class="card' + (p.confidence === "low" ? " low" : "") + '">';
     html += '<div class="name">' + p.name + '</div>';
-    html += '<div>' + life + ' · ' + (p.category || "") + '</div>';
+    if (p.alias) html += '<div class="life">Also known as: ' + p.alias + '</div>';
+    html += '<div class="life">' + life + ' · ' + (p.category || "") + '</div>';
     html += '<div class="label">' + label(r, y) + '</div>';
+
     for (const e of r.evs) {
       html += '<div class="event">• ' + e.event + (e.place ? ' (' + e.place + ')' : '') + '</div>';
     }
-    if (p.summary) html += '<div class="muted">' + p.summary + '</div>';
-    if (p.confidence === "low") html += '<div class="warn">⚠ Approximate dates, sources are limited</div>';
-    if (p.sources && p.sources.length) html += '<div class="muted">Sources: ' + p.sources.join("; ") + '</div>';
+
+    if (p.summary) html += '<p class="summary">' + p.summary + '</p>';
+
+    if (buttons) {
+      html += '<div class="section-title">Places on the map</div>' + buttons;
+    }
+
+    const timeline = (p.events || []).slice().sort((a, b) => a.year - b.year);
+    if (timeline.length) {
+      html += '<div class="section-title">Timeline</div>';
+      for (const e of timeline) {
+        html += '<div class="event">' + e.year + ' — ' + e.event + '</div>';
+      }
+    }
+
+    if (p.confidence === "low") {
+      html += '<div class="warn">⚠ Approximate dates, sources are limited</div>';
+    }
+    if (p.sources && p.sources.length) {
+      html += '<div class="sources">Sources: ' + p.sources.join("; ") + '</div>';
+    }
+
     html += '</div>';
-    out.innerHTML += html;
+    cardsHtml += html;
   }
+
+  out.innerHTML = noticeHtml + cardsHtml;
+
+  if (bounds.length) {
+    map.fitBounds(bounds, { padding: [30, 30], maxZoom: 7 });
+  }
+}
+
+// Called when a place button is clicked
+function goToPlace(id) {
+  const m = markers[id];
+  if (!m) return;
+  map.setView(m.getLatLng(), 9);
+  m.openPopup();
+  document.getElementById("map").scrollIntoView({ behavior: "smooth", block: "center" });
 }
 </script>
 </body>
